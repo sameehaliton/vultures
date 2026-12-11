@@ -1,0 +1,48 @@
+rules_version = '2';
+
+// Firestore security rules for Vultures.
+// Paste this into Firebase console > Firestore Database > Rules, then Publish.
+//
+// - Only signed-in @columbia.edu / @barnard.edu accounts can read or write.
+// - Only the organizer (createdBy) can edit, reschedule ("Notify now") or delete a post.
+// - Any student can add or remove *themselves* from onTheWay ("I'm on my way" / "Can't make it").
+// - Any student can mark a post all gone (status -> "gone"), but not undo it or change anything else.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isStudent() {
+      return request.auth != null
+        && request.auth.token.email.matches('.*@(columbia|barnard)[.]edu$');
+    }
+
+    function changedKeys() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    // The only difference between the old and new onTheWay lists is the caller's own uid.
+    function onlyOwnOnTheWayChanged() {
+      let before = resource.data.onTheWay.toSet();
+      let after = request.resource.data.onTheWay.toSet();
+      return after.difference(before).union(before.difference(after)).hasOnly([request.auth.uid]);
+    }
+
+    match /posts/{postId} {
+      allow read: if isStudent();
+
+      allow create: if isStudent()
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.status == 'live'
+        && request.resource.data.photo is string
+        && request.resource.data.photo.size() < 1000000;
+
+      allow update: if isStudent() && (
+        resource.data.createdBy == request.auth.uid
+        || (changedKeys().hasOnly(['onTheWay']) && onlyOwnOnTheWayChanged())
+        || (changedKeys().hasOnly(['status', 'goneAt']) && request.resource.data.status == 'gone')
+      );
+
+      allow delete: if isStudent() && resource.data.createdBy == request.auth.uid;
+    }
+  }
+}

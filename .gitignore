@@ -1,0 +1,12 @@
+node_modules
+dist
+.DS_Store
+*.local
+.claude/
+
+# Not part of the app: course deliverables and video files (kept locally)
+video/
+Vultures_CP4_*
+
+# Course instructions and planning notes (kept locally)
+docs/
