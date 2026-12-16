@@ -132,7 +132,7 @@ The app connects to the team's Firebase project, which is already set up. There'
 ## AI process note
 
 - **Tool:** Claude Code (Anthropic, Claude Opus 5.5).
-- **What we supplied:** our project docs (project context, Checkpoint 3 findings, the Checkpoint 4 screen spec and prototype PDFs, a build plan with the course requirements, data model and starting security rules), and our direction and feedback throughout.
+- **What we supplied:** our project docs (project context, general findings from Checkpoint 3 (no actual user data or information was given), the Checkpoint 4 screen spec and prototype PDFs, a build plan with the course requirements, data model and starting security rules), and our direction and feedback throughout.
 - **What it contributed:**
   - **App code:** a first version of the screens, components and Firebase data layer, the failure switch for showing error states, and the tightened `firestore.rules`.
   - **Demo support:** the seed script (`npm run seed`) and the Demo tools panel on the `demo` branch.
