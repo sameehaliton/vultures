@@ -1,100 +1,141 @@
 # Vultures
 
-Free leftover food on campus. Club leaders and event organizers post a photo of their leftover food, what it is, and the exact building and room. Columbia and Barnard students see it live, tap **I'm on my way**, and pick it up. Posts disappear 2 hours after students are notified, and anyone can mark a post **all gone**.
+Free leftover food on campus. Club leaders and event organizers post a photo of their leftover food, what it is, and the exact building and room. Columbia and Barnard students see it live, tap **I'm on my way**, and pick it up. Posts disappear 2 hours after they go live, and anyone can mark a post **all gone**.
 
-COMS W4170 User Interface Design, Fall 2026 · Checkpoint 5 implementation.
+COMS W4170 User Interface Design, Fall 2026 · Checkpoint 5.
+
+![Three Vultures screens: Find Food as a list of live posts, Find Food as a campus map with pins, and Post Details for a pizza post with the I'm on my way button](readme-images/screens.png)
 
 ## Links
 
-- **StackBlitz project:** https://stackblitz.com/~/github.com/sameehaliton/vultures
-- **Working preview:** https://vultures-2hic--5173--9d3f0376.local-credentialless.webcontainer.io
+| | Link | What it is |
+| --- | --- | --- |
+| **App** | [StackBlitz project](https://stackblitz.com/~/github.com/sameehaliton/vultures) | The app as designed (`main` branch). |
+| **Demo version** | [StackBlitz project (demo)](https://stackblitz.com/~/github.com/sameehaliton/vultures/tree/demo) | The same app plus a **Demo tools** panel for adding sample posts and simulating failures (`demo` branch). |
+| **Hi-fi mockups** | [Figma](https://www.figma.com/design/ulkYKwkKL2PvRg31Ra0m7m/Vultures-%E2%80%93-Final-Hi-Fi-Mockups) | Final screens and their states. |
 
-## How to open and run it
+**Opening the app:** StackBlitz installs and starts the app on its own, which takes about 30 seconds. The app appears in the preview pane on the right. To open the preview in its own tab, use the open-in-new-tab button at the top of the preview pane.
 
-**On StackBlitz (what graders use):** open the StackBlitz project link. StackBlitz installs the packages and starts the app; the preview opens on its own (or open the working preview link directly). Sign up with a `@columbia.edu` or `@barnard.edu` email and any password of 8+ characters.
+## The demo version
 
-**Locally:**
+**Why it exists:** Vultures is a live app, and posts disappear 2 hours after they go live, so when you open it there's usually no food to look at. Its error states also only show up when something actually fails. The demo version lets you see everything and evaluate functionality in a few clicks.
+
+**What it is:** the same app, on the same backend, plus a **Demo tools** panel. On a computer, the panel sits next to the phone frame; on a phone, tap the **Demo tools** button. The panel can:
+
+- **Add sample posts:** puts 6 realistic food posts on Find Food, posted by a separate *Vultures Demo Organizer* account, so you see them as a student would.
+- **Remove sample posts:** takes the posts you added back off.
+- **Simulate failures:** **Off**, **Fail once** or **Always fail**, to show the loading, saving and error states and the **Try again** buttons.
+- **Show live updates:** a reminder to open a second private window as another student and watch both update.
+
+The app's screens and code are identical in both versions. The demo version only adds the panel (the `demo` branch is `main` plus one commit).
+
+## Quick start (about 2 minutes)
+
+1. Open either link above: the **App** or the **Demo version**.
+2. Tap **Sign up** and create an account with a `@columbia.edu` or `@barnard.edu` email and a password of 8+ characters.
+3. **Add some food.** Find Food is usually empty, because posts disappear 2 hours after they go live. Choose one of these three ways to fill it:
+   - **By hand:** post food from one account, then view it from a second account.
+   - **Demo version:** open **Demo tools** and tap **Add sample posts**.
+   - **Seed script:** run `npm run seed` in the StackBlitz terminal.
+
+   For more detail on each, see [Find Food will likely be empty & Seeding Data](#find-food-will-likely-be-empty--seeding-data).
+4. Try the main flows below.
+
+## Find Food will likely be empty & Seeding Data
+
+**Posts disappear 2 hours after they go live.** As a feature, not a bug: leftover food doesn't last, so the feed only shows food you can still get. It also means that anyone opening the app later than 2 hours after the last post will see an empty Find Food. There are three ways to fill it:
+
+| Option | How | Good for |
+| --- | --- | --- |
+| **1. By hand** | Post food from one account, then sign in as a second account in a private window. | Seeing the whole flow as organizer and student. |
+| **2. Demo version** | Open the Demo version link, then **Demo tools → Add sample posts**. | The quickest path. One click adds 6 posts. |
+| **3. Seed script** | Run `npm run seed` in the StackBlitz terminal (bottom of the editor) or locally. | Filling the regular app without the demo panel. |
+
+Options 2 and 3 post 6 sample posts (cake, potstickers, bagels, pizza, sliders, cookies) from a separate **Vultures Demo Organizer** account. You see them as a student would. To see the organizer view, post something yourself. All sample posts go through the same backend and security rules as real posts, and they disappear 2 hours after going live like any other post.
+
+## Trying the main flows
+
+1. **Find Food:** live posts, newest first, as a **List** or on a **Map**. Tap a card (or a pin, then its preview card) to open **Post Details**.
+2. **Post Details (student):** tap **I'm on my way** (undo with **Can't make it**) or **Mark as all gone**.
+3. **Post Food:** add a photo (required), fill in the form, choose **Now** or **When my event ends at [time]**, and tap **Post food**. You land on your post's organizer view.
+4. **Post Details (organizer):** see the live "people on the way" count, **Mark as all gone**, or for a scheduled post **Notify now** / **Cancel post**.
+
+**Live updates:** keep two windows open (a normal one and a private one) signed in as two different students. New posts, "on the way" counts and "all gone" update in both without refreshing, and the app shows an alert when a post you're heading to runs out.
+
+## Seeing the loading, saving and failure states
+
+Every core screen shows what's happening while data loads, saves or fails: placeholder cards while Find Food loads, **Posting...** and **Saving...** on buttons, and a "Couldn't load" or "Couldn't save" message with **Try again** when something fails. With a normal connection these pass quickly, so there's a switch to force failures:
+
+- **Demo version:** **Demo tools → Simulate failures → Fail once** (or **Always fail**).
+- **Regular app:** add `?fail=once` or `?fail=always` to the preview URL, before the `#` (for example `https://<preview>/?fail=once#/find`).
+
+With **Fail once**, the first try of each action (log in, sign up, post, on my way, all gone, notify now, cancel) and the first Find Food load fail, and **Try again** then works. With failures on, saves also wait about a second, so **Posting...** and **Saving...** are easy to see.
+
+## Running it locally
 
 ```bash
 npm install
-npm run dev
+npm run dev     # then open the URL Vite prints (usually http://localhost:5173)
+npm run seed    # optional: add the 6 sample posts
 ```
 
-Then open the URL Vite prints (usually http://localhost:5173).
-
-### Trying the main flows
-
-1. **Sign up** with a school email. You land on **Find Food**.
-2. **Post Food:** add a photo (required), fill in the form, choose **Now** or **When my event ends at [time]**, and tap **Post food**. You land on your post's organizer view.
-3. **Find Food:** live posts, newest first, as a **List** or on a **Map**. Tap a card (or a pin, then its preview card) to open **Post Details**.
-4. **Post Details (student):** tap **I'm on my way** (undo with **Can't make it**) or **Mark as all gone**.
-5. **Post Details (organizer):** see the live "people on the way" count, **Mark as all gone**, or for a scheduled post **Notify now** / **Cancel post**.
-
-Use two browsers (or a normal and a private window) signed in as two different students to watch counts, new posts and "all gone" update live on both screens.
-
-### Demo helpers (for recording the video)
-
-- **Demo posts:** add `?seed` to the URL before the `#` (for example `https://<preview>/?seed#/find`). An **Add demo posts** link appears on Find Food and creates 4 realistic posts (cake at Butler, bagels at Milstein, pizza at Lerner, sandwiches at East Campus with "CUID only" access). The posts belong to the account that adds them, so seed from one account and browse from another to see the student view. Their photos are drawn illustrations; post real photos through the app for the video.
-- **Failure state:** add `?fail=once` to the URL (or set `SIMULATE_FAILURE = 'once'` in `src/config.js`). The first attempt of each save (posting, on my way, all gone, notify now, cancel) and the first Find Food load fail, so the error message and **Try again** button can be shown; Try again then succeeds. `?fail=always` makes every attempt fail.
-
-## Firebase setup (done once by a team member in the Firebase console)
-
-The app uses a team-owned Firebase project with **no billing account**: Cloud Firestore within its no-cost quota and Firebase Authentication (email/password). No Hosting, Storage, Functions or Firebase CLI is needed.
-
-1. Go to console.firebase.google.com, create a project, turn off Google Analytics, and do not attach billing.
-2. Add a **Web app** and copy its `firebaseConfig` object into `src/firebase.js`, replacing the `PASTE_...` placeholders. This config is not a secret; the security rules protect the data.
-3. **Build > Firestore Database > Create database**, production mode, location `nam5`. Open the **Rules** tab, paste the contents of [`firestore.rules`](firestore.rules), and **Publish**.
-4. **Build > Authentication > Get started**, enable **Email/Password**.
-5. **Project settings > Users and permissions:** add the other teammates.
-
-Until step 2 is done the app runs in **demo mode** (the browser console says so): everything works, but data is kept in that browser's local storage only, so other people can't see it. Once the config is pasted in, all data goes through Firebase.
-
-Before submitting, open the working preview link in a signed-out (private) browser window, sign up, post, and confirm the post appears.
+The app connects to the team's Firebase project, which is already set up. There's nothing to configure.
 
 ## How it works
 
 | Piece | Where |
 | --- | --- |
 | Screens: Log in / Sign up, Find Food (List + Map), Post Food, Post Details | `src/screens/` |
-| Data layer (picks Firebase, or demo mode while the config is a placeholder; adds the failure simulation) | `src/api/index.js` |
-| Firebase Auth + Firestore calls | `src/api/firebaseBackend.js` |
+| Data layer (Firebase calls, plus the failure switch) | `src/api/` |
 | Security rules | `firestore.rules` |
-| Photo resizing | `src/lib/photo.js` |
-| Campus buildings and map coordinates | `src/lib/buildings.js` |
+| Seed script (`npm run seed`) | `scripts/` |
+| Demo tools panel (`demo` branch only) | `src/demo/` |
 
-- **Data model:** one Firestore document per post in the `posts` collection: `photo`, `food`, `servings`, `building`, `room`, `needsSwipe`, `whoCanGetIn`, `notifyAt`, `expiresAt` (`notifyAt` + 2 hours), `status` (`live` or `gone`), `onTheWay` (array of user ids), `createdBy`, `createdByName`, `createdAt`, `goneAt`. "Scheduled" is not stored: it means `notifyAt` is still in the future.
-- **Live updates:** Firestore `onSnapshot` listeners keep the list, map, counts and statuses current without refreshing. Find Food shows posts with `status == "live"` and `notifyAt <= now < expiresAt`, newest first.
-- **Photos** are stored in Firestore as JPEG data URLs (Cloud Storage now needs a billing plan). Each photo is resized in the browser to at most 800 px on its long edge at about 0.7 JPEG quality, which keeps it well under Firestore's 1 MiB document limit.
-- **Loading, saving and failure feedback:** Find Food shows placeholder cards while loading and a "Couldn't load food" message with **Try again** on failure. Post Food shows **Posting...** and keeps every entry if posting fails, with a message and a **Try again** button. Post Details actions show **Saving...** and an inline "Couldn't save" message with **Try again**. Saves that get no answer from the server within 15 seconds count as failed; a retried post reuses the same document id, so it can't be posted twice.
-- **Accounts** are limited to `@columbia.edu` and `@barnard.edu` emails, checked in the sign-up form and enforced by the security rules.
+- **Backend:** a team-owned Firebase project with no billing account. It uses Cloud Firestore within its no-cost quota and Firebase Authentication (email/password).
+- **Data model:** one Firestore document per post in the `posts` collection: `photo`, `food`, `servings`, `building`, `room`, `needsSwipe`, `whoCanGetIn`, `notifyAt`, `expiresAt` (`notifyAt` + 2 hours), `status` (`live` or `gone`), `onTheWay` (array of user ids), `createdBy`, `createdByName`, `createdAt`, `goneAt`. "Scheduled" isn't stored: it means `notifyAt` is still in the future.
+- **Live updates:** Firestore `onSnapshot` listeners keep the list, map, counts and statuses current without refreshing.
+- **Photos** are stored in Firestore as JPEG data URLs, because Cloud Storage now needs a billing plan. Each photo is resized in the browser to at most 800 px on its long edge, well under Firestore's 1 MiB document limit.
+- **Failures:** saves that get no answer within 15 seconds count as failed. A retried post reuses the same document id, so it can't be posted twice.
+- **Accounts** are limited to `@columbia.edu` and `@barnard.edu` emails. The sign-up form checks this, and the security rules enforce it.
 - **Security rules:** only school accounts can read or write; only the organizer can edit, reschedule or delete a post; any student can add or remove only themselves from "on the way", and can set a post to "gone" but not undo it.
+- **Demo version:** the `demo` branch is `main` plus one commit, which adds `src/demo/` and the one line in `src/main.jsx` that shows the panel. The app's screens are identical on both branches.
 
 ## Scope and known limitations
 
 - **Notifications:** push and email notifications are out of scope for this MVP. While the app is open, it shows in-app alerts instead: "Free food: ..." when someone else's post goes live, and "All gone: ..." for a post you said you were on the way to.
-- **Email ownership is not verified.** Firebase email/password sign-up does not prove the person owns the address; a real launch would require email verification.
+- **Email ownership isn't verified.** Firebase email/password sign-up doesn't prove the person owns the address; a real launch would require email verification.
 - **Times** (scheduling and the 2-hour expiry) use each device's clock.
 - **Map:** building positions come from OpenStreetMap and are approximate (one pin per building, at its center).
+- **Sample posts:** each run of `npm run seed` or **Add sample posts** creates a new throwaway demo organizer account in Firebase Authentication.
 
 ## Tools used
 
 - [React](https://react.dev) 19 and [Vite](https://vite.dev) 8 (plain JavaScript), run on [StackBlitz](https://stackblitz.com)
-- [Firebase](https://firebase.google.com) JavaScript SDK: Cloud Firestore and Firebase Authentication
+- [Firebase](https://firebase.google.com): Cloud Firestore and Firebase Authentication, through the JavaScript SDK (app) and the REST APIs (seed script and Demo tools)
 - [Leaflet](https://leafletjs.com) with [OpenStreetMap](https://www.openstreetmap.org) tiles for the campus map
 - [Lucide](https://lucide.dev) icons (`lucide-react`)
 - [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) (titles) and [DM Sans](https://fonts.google.com/specimen/DM+Sans) (text) via Google Fonts
+- [Figma](https://www.figma.com) for the mockups
 
 ## Acknowledgments
 
 - **Third-party code:** React and React DOM (MIT), Vite and `@vitejs/plugin-react` (MIT), Firebase JS SDK (Apache 2.0), Leaflet (BSD 2-Clause), Lucide icons via `lucide-react` (ISC). The project setup follows the official `create-vite` React template.
-- **Map data and tiles:** © OpenStreetMap contributors (ODbL), shown on the map as required. Building coordinates were looked up with OpenStreetMap's Nominatim search.
+- **Map data and tiles:** © OpenStreetMap contributors (ODbL), credited on the map. Building coordinates were looked up with OpenStreetMap's Nominatim search.
 - **Fonts:** Bricolage Grotesque by Mathieu Triay and DM Sans by Colophon Foundry, both under the SIL Open Font License.
-- **Design:** layouts follow the team's Checkpoint 4 low-fidelity Figma prototype; type, spacing and neutral colors come from the team's Vultures design system, with green as the main color (leaf green actions and live status, deep feather green for success, a pale sage tint for highlights, red for errors and all gone). The "Post to Vultures" Slack workflow at Amazon HQ2 inspired the idea and the name.
-- **Demo post images** in `src/lib/seed.js` are simple illustrations drawn in SVG for this project.
+- **Sample post photos** (`src/assets/demo/`, from Wikimedia Commons, resized to 800 px):
+  - [Pizza](https://commons.wikimedia.org/wiki/File:Pizza_from_Round_Table_Pizza_-_January_2023_-_Sarah_Stierch_01.jpg) and [bagels](https://commons.wikimedia.org/wiki/File:Bagel_Fair_-_November_2023_-_Sarah_Stierch_02.jpg) by Sarah Stierch, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+  - [Sliders](https://commons.wikimedia.org/wiki/File:A_party_tray_of_sliders_at_a_restaurant.jpg) by Prayitno, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+  - [Sheet cake](https://commons.wikimedia.org/wiki/File:Sheet_cake.jpg) by christa connelly, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+  - [Cookies](https://commons.wikimedia.org/wiki/File:Cookie_assortment_at_a_party_on_a_square_tray.JPG) by Tomwsulcer and [potstickers](https://commons.wikimedia.org/wiki/File:Dumplings_3.jpg) by Syced, [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- **Design:** the layouts started from the team's Checkpoint 4 low-fidelity Figma prototype, and type, spacing and colors come from the team's Vultures design system. The "Post to Vultures" Slack workflow at Amazon HQ2 inspired the idea and the name.
 
 ## AI process note
 
-- **Tools:** Claude Code (Anthropic, Claude Opus 5.5).
-- **What we supplied:** our project docs (project context, Checkpoint 3 findings, the Checkpoint 4 screen spec and prototype PDFs, and a build plan listing the course requirements, data model and starting security rules).
-- **What it contributed:** a first version of the app's code (screens, components, Firebase data layer, demo mode, failure simulation, demo-post seeding), the tightened `firestore.rules`, the campus building coordinates, and a draft of this README. It tested the flows in a browser in demo mode: sign-up validation, posting with photo resizing, scheduled posts and Notify now, on my way / can't make it, all gone from both views, live updates between two signed-in users, in-app alerts, and the failure and Try again states. It also ran the Firebase data code and `firestore.rules` against Firebase's local emulators (25 checks: sign-up and log-in errors, posting, retries not creating duplicates, live queries, and that the rules block non-school accounts, editing other people's posts, adding someone else to "on the way", and undoing "all gone"); all passed.
-- **What we changed or verified:** _[team to fill in: e.g. connected our Firebase project, checked the rules in the console, tested with real phones and photos, wording or layout changes]._
+- **Tool:** Claude Code (Anthropic, Claude Opus 5.5).
+- **What we supplied:** our project docs (project context, Checkpoint 3 findings, the Checkpoint 4 screen spec and prototype PDFs, a build plan with the course requirements, data model and starting security rules), and our direction and feedback throughout.
+- **What it contributed:**
+  - **App code:** a first version of the screens, components and Firebase data layer, the failure switch for showing error states, and the tightened `firestore.rules`.
+  - **Demo support:** the seed script (`npm run seed`) and the Demo tools panel on the `demo` branch.
+  - **Map data:** the campus building coordinates.
+  - **Testing:** it systematically tested every main user flow in a browser to look for bugs: sign-up validation, posting (with photo resizing, now and scheduled), on my way / can't make it, all gone from both the student and organizer views, notify now and cancel, live updates and in-app alerts between two signed-in users, and the loading, saving, failure and Try again states. It also checked the Firebase code and security rules against Firebase's local emulators: 25 checks, all passed.
+- **What we changed, rejected or verified:** *[team: in your own words, e.g. what you connected and checked yourselves (Firebase project, rules in the console, signed-out test), what you tested on real phones, what design or wording you changed or pushed back on, and which AI suggestions you rejected]*.
