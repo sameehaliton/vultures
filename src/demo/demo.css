@@ -1,0 +1,118 @@
+/* Demo tools panel (demo branch only). Uses the app's design tokens. */
+
+.demo-card {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  width: 300px;
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  background: var(--surface-raised);
+  border-radius: var(--radius-md);
+  border: 2px dashed var(--leaf);
+  padding: 20px;
+  z-index: 1000;
+  font-size: 14px;
+}
+
+.demo-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0 0 4px;
+}
+
+.demo-intro {
+  margin: 0 0 4px;
+  color: var(--ink-muted);
+}
+
+.demo-section {
+  border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+  margin-top: 16px;
+  padding-top: 12px;
+}
+
+.demo-section h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.demo-section p {
+  margin: 8px 0 0;
+  color: var(--ink-muted);
+}
+
+.demo-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.demo-msg {
+  background: var(--sprout);
+  color: var(--ink) !important;
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+
+.demo-msg-error {
+  background: color-mix(in srgb, var(--gone) 12%, white);
+  color: var(--gone) !important;
+}
+
+.demo-note {
+  font-style: italic;
+}
+
+.demo-seg {
+  margin-top: 4px;
+}
+
+/* Narrow screens: floating button + bottom sheet */
+
+.demo-pill {
+  position: fixed;
+  right: 12px;
+  bottom: 96px;
+  z-index: 1000;
+  border: 2px dashed var(--surface-raised);
+  background: var(--feather);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 16px;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.demo-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  background: rgba(31, 26, 22, 0.4);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.demo-sheet {
+  width: 100%;
+  max-width: 480px;
+  max-height: 85dvh;
+  overflow-y: auto;
+  background: var(--surface-raised);
+  border-radius: 20px 20px 0 0;
+  padding: 20px 24px calc(24px + env(safe-area-inset-bottom));
+  font-size: 14px;
+}
+
+.demo-sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}

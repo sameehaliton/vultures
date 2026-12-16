@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
+import DemoTools from './demo/DemoTools'
 import './styles.css'
 
 // On a desktop screen the app sits in a true-size 390x844 iPhone frame.
@@ -16,5 +17,7 @@ window.addEventListener('resize', fitPhone)
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />
+    {/* Demo version only: the Demo tools panel (see src/demo/). */}
+    <DemoTools />
   </StrictMode>,
 )
