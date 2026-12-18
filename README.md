@@ -97,4 +97,4 @@ We provided Claude Code with our previous prototypes, project requirements, test
 
 We reviewed and refined the generated code, set up our own Firebase project, made decisions about which features to implement, and tested the application ourselves. One example of a decision we made was keeping the demo tools on a separate branch rather than including them in the main application.
 
-We also used ChatGPT to help organize our documentation, prepare our video script, revise this README, and review our deliverables against the rubric. 
+We also used ChatGPT to help organize our documentation, revise this README, and review our deliverables against the rubric. 
